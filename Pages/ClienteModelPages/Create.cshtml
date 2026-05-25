@@ -1,0 +1,64 @@
+@page
+@model Web_Clientes.Pages.ClienteModelPages.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>ClienteModel</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="ClienteModel.Nombres_Cliente" class="control-label"></label>
+                <input asp-for="ClienteModel.Nombres_Cliente" class="form-control" aria-required="true"/>
+                <span asp-validation-for="ClienteModel.Nombres_Cliente" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="ClienteModel.Cedula" class="control-label"></label>
+                <input asp-for="ClienteModel.Cedula" class="form-control" aria-required="true"/>
+                <span asp-validation-for="ClienteModel.Cedula" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="ClienteModel.Apellidos" class="control-label"></label>
+                <input asp-for="ClienteModel.Apellidos" class="form-control" aria-required="true"/>
+                <span asp-validation-for="ClienteModel.Apellidos" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="ClienteModel.Direccion" class="control-label"></label>
+                <input asp-for="ClienteModel.Direccion" class="form-control" aria-required="true"/>
+                <span asp-validation-for="ClienteModel.Direccion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="ClienteModel.Telefono" class="control-label"></label>
+                <input asp-for="ClienteModel.Telefono" class="form-control" aria-required="true"/>
+                <span asp-validation-for="ClienteModel.Telefono" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ClienteModel.Correo" class="control-label"></label>
+                <input asp-for="ClienteModel.Correo" class="form-control" />
+                <span asp-validation-for="ClienteModel.Correo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,66 @@
+@page
+@model Web_Clientes.Pages.ClienteModelPages.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ClienteModel[0].Nombres_Cliente)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClienteModel[0].Cedula)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClienteModel[0].Apellidos)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClienteModel[0].Direccion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClienteModel[0].Telefono)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ClienteModel[0].Correo)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.ClienteModel) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Nombres_Cliente)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Cedula)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Apellidos)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Direccion)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Telefono)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Correo)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
